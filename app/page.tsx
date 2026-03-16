@@ -1,8 +1,9 @@
 "use client";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { usePortfolioData } from "@/app/hooks/usePortfolioData";
 import SectorGroup from "@/app/components/SectorGroup";
 import SummaryCards from "@/app/components/SummaryCards";
+import ErrorBanner from "@/app/components/ErrorBanner";
 import { EnrichedStock } from "@/app/types/portfolio";
 
 export default function Home() {
@@ -53,11 +54,7 @@ export default function Home() {
           </button>
         </div>
 
-        {error && (
-          <div className="mb-6 px-4 py-3 rounded-lg bg-red-900/30 border border-red-500/40 text-red-300 text-sm">
-            ⚠️ {error}
-          </div>
-        )}
+        {error && <ErrorBanner message={error} />}
 
         {/* skeleton loader while waiting */}
         {loading && portfolioData.length === 0 && (
